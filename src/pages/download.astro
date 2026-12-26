@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import GlassCard from '../components/GlassCard.astro';
 import ReleasePanel from '../components/ReleasePanel.astro';
 ---
-<Base title="下载 BUCT One · 北化一站" description="下载 BUCT One Android 版：官网 Cloudflare R2 直连与 GitHub Release 双源，支持多架构切换与 SHA256/证书签名校验。">
+<Base title="下载 BUCT One · 北化一站" description="下载 BUCT One Android 版：GitHub Release 主源、Gitee 国内镜像、内置加速镜像站并发测速与 Cloudflare R2 备用源，支持多架构切换与 SHA256/证书签名校验。">
   <section class="wrap section download-head">
     <div>
       <p class="eyebrow" data-reveal>Download</p>
       <h1 data-reveal>下载 BUCT One</h1>
-      <p class="lead" data-reveal>提供 Cloudflare R2（推荐）与 GitHub 双通道安装包下载。支持按设备架构切换，每次正式版发布后自动构建更新版本号、大小、SHA256 与本版更新说明。</p>
+      <p class="lead" data-reveal>提供 GitHub Release 主源、Gitee 国内镜像、加速镜像站与 Cloudflare R2 备用源多通道下载，App 内可并发测速自动推荐最快源；支持按设备架构切换，每次正式版发布后自动更新版本号、大小、SHA256 与本版更新说明。</p>
       <ReleasePanel />
+      <p class="label mirror-link" data-reveal>国内镜像：<a href="https://gitee.com/STAR-10086/buct-one" target="_blank" rel="noopener">Gitee 仓库与 Release 同步</a>（<code>mirror-gitee.yml</code> 单向镜像）</p>
       <div class="cap-field requirements" data-reveal>
         <span class="label">系统要求</span>
         <span>Android 7.0+（API 24）</span>
@@ -34,7 +35,7 @@ import ReleasePanel from '../components/ReleasePanel.astro';
       <ul>
         <li><strong>为什么不在应用商店？</strong> 校园工具类应用上架维护成本高，开源直发便于快速迭代与代码监督。</li>
         <li><strong>安全吗？</strong> 明文绝不落盘，可选由 Android Keystore（AES-256-GCM）加密保管凭据并排除云备份，零第三方商业 SDK；可用 SHA256 与证书指纹校验。</li>
-        <li><strong>后续如何升级？</strong> 正式版统一证书签名，后续在 App 内「我的 → 应用与支持 → 检查更新」即可自动匹配架构并校验覆盖升级。</li>
+        <li><strong>后续如何升级？</strong> 正式版统一证书签名，后续在 App 内「我的 → 应用与支持 → 检查更新」即可在 GitHub、Gitee、加速镜像与 R2 多源间并发测速、自动推荐最快源并校验覆盖升级。</li>
         <li><strong>和学校官方 App 什么关系？</strong> 本项目为北化学生开源作品，非学校官方应用。</li>
       </ul>
       <a href="/about#faq" class="label">更多 FAQ 与隐私架构 →</a>

@@ -75,6 +75,7 @@ const abis: AbiMeta[] = (
 
 const defaultAbi = abis[0];
 const githubReleaseUrl = r.githubReleaseUrl || `https://github.com/STAR-10086/buct-one/releases/tag/${tag}`;
+const giteeReleaseUrl = 'https://gitee.com/STAR-10086/buct-one/releases';
 
 const certDnMatch = rawMd.match(/正式签名证书主体\*\*：`([^`]+)`/);
 const certShaMatch = rawMd.match(/正式签名证书 SHA-256 指纹\*\*：`([a-f0-9]{64})`/i);
@@ -138,8 +139,8 @@ const changelogHtml = rawMd ? miniMarkdown(trimReleaseNotes(rawMd)) : '';
       </a>
     </article>
     <article class="glass-content cap-card source-card spotlight-card" data-spotlight data-reveal>
-      <h3>GitHub 下载</h3>
-      <p>从 GitHub Release 源下载当前版本安装包（<a href={githubReleaseUrl} target="_blank" rel="noopener" class="release-link">查看全部附件与历史版本 →</a>）。</p>
+      <h3>GitHub 下载 <span class="cap-chip soon">主源</span></h3>
+      <p>从 GitHub Release 主源下载当前版本安装包（<a href={githubReleaseUrl} target="_blank" rel="noopener" class="release-link">查看全部附件与历史版本 →</a>）；国内可走 <a href={giteeReleaseUrl} target="_blank" rel="noopener" class="release-link">Gitee 镜像 →</a>。</p>
       <a class="btn btn-secondary btn-lg" href={defaultAbi.ghUrl} data-rel="gh-btn" target="_blank" rel="noopener" data-jelly>
         <Icon name="github" /> 通过 GitHub 下载
       </a>

@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import GlassCard from '../components/GlassCard.astro';
 
 const faqs = [
-  ['支持哪些学校？', '面向北京化工大学（BUCT），接入 sidportal 统一身份认证与教务（含教务消息）、北化在线、i北化（官方校历/校内资讯/图书在借）、第二课堂、实践教学、体测与体育、校园邮箱、校园一卡通、宿舍电费与校园网网费。'],
+  ['支持哪些学校？', '面向北京化工大学（BUCT），接入 sidportal 统一身份认证与教务（含教务消息）、北化在线、i北化（官方校历/校内资讯/图书在借）、第二课堂、实践教学、体测与体育、校园邮箱、校园一卡通、宿舍电费、校园网网费与财务奖助（cwmh / cwcx）。'],
   ['本科与研究生教务有何区别？', '在「我的 → 教务系统（本科 / 研究生）」切换本科（jwglxt）或研究生（gmis），课表、成绩与培养方案分别适配。'],
   ['第二课堂、校园网为何需要校园网或 VPN？', '第二课堂、i北化、校园卡、校园网网费（tree.buct.edu.cn 含 :8800）与研究生教务等 7 个仅限校内的域名，App 内置混合 DNS（BuctDns）与直连优先 WebVPN 自动降级（w.buct.edu.cn）：校内直接连，校外受阻时自动切到 WebVPN 并支持原生短信二次验证。'],
   ['忘记密码怎么办？', 'App 绝不存储明文密码，请通过学校统一身份认证门户找回；若开启本机记住凭据，密文由 Android Keystore（AES-256-GCM）独立别名加密保管且排除云备份，认证失败或退出登录即刻擦除。'],
   ['数据多久同步一次？', '本地优先：同步失败绝不清空旧缓存；北化在线采用两阶段后台静默同步，各模块均支持工作台一键刷新与跨模块 SsoSilentRelogin 静默续期。'],
-  ['如何更新 App？', '正式版接入 update.buct.one，支持冷启动检测与「我的 → 应用与支持 → 检查更新」手动检查；按设备 ABI 自动匹配包并执行 SHA-256 与正式签名双重校验。重要版本通知与公告也可在「我的 → 官方公告」随时查看。'],
-  ['匿名使用统计收集什么？', '仅通过自托管 Umami（stats.buct.one）与本地随机 UUIDv4 统计每日启动心跳与模块热度，绝不采集学号、姓名、Cookie 或硬件指纹，可在「我的 → 数据与安全」随时关闭。'],
+  ['如何更新 App？', '正式版接入 update.buct.one，支持冷启动检测与「我的 → 应用与支持 → 检查更新」手动检查；下载源按 GitHub Release 主源、Gitee 国内镜像、内置加速镜像站（gh-proxy.com / ghproxy.net）并发 Range 测速与自动推荐最快源，Cloudflare R2 兜底，按设备 ABI 自动匹配包并执行 SHA-256 与正式签名双重校验。重要版本通知与公告也可在「我的 → 官方公告」随时查看。'],
+  ['匿名使用统计收集什么？', '仅通过自托管 Umami（stats.buct.one）与本地随机 UUIDv4 统计每日启动心跳、模块热度与版本分布事件（app_version / /version/*），绝不采集学号、姓名、Cookie 或硬件指纹，可在「我的 → 数据与安全」随时关闭。'],
+  ['诊断报告会泄露个人信息吗？', '不会。「我的 → 数据与安全」导出的诊断报告仅含环境、会话状态、模块同步摘要与最近脱敏事件时间线，自动屏蔽学号、姓名、密码、Cookie/Token 与业务正文，可直接拉起系统分享面板或复制到剪贴板。'],
   ['抢课会不会给教务造成压力？', '定时队列按合理并发与间隔请求，不做高风险全自动刷单或代打卡操作，避免对教务系统造成冲击。'],
   ['如何贡献代码？', '欢迎在 GitHub 提 Issue 与 PR；项目遵循 GPL-3.0，贡献即视为同意该许可。'],
   ['GPL-3.0 对我意味着什么？', '你可以自由使用、学习与修改源码；分发衍生作品需同样以 GPL-3.0 开源。'],
@@ -52,6 +53,30 @@ const roadmap = [
     title: '学业 GPA 试算与一卡通洞察',
     desc: '结合培养方案支持目标 GPA 试算与学分缺口统计；纯 Compose Canvas 绘制月度消费趋势与类别分布，严守 APK 体积预算。',
   },
+  {
+    accent: 6,
+    badge: '已上线',
+    title: '财务与奖助（cwmh / cwcx）',
+    desc: '免密 SSO + WebVPN 自动降级，按学校真实发放项目（ffxmmc）动态聚合与筛选伙食补贴、奖助学金与劳务流水，同步学费住宿费缴纳退费状态，卡号末 4 位脱敏展示。',
+  },
+  {
+    accent: 8,
+    badge: '已上线',
+    title: '脱敏诊断报告导出与系统分享',
+    desc: '「我的 → 数据与安全」一键生成含环境、会话、模块同步摘要与最近脱敏事件时间线的报告，自动屏蔽学号、姓名、密码、Cookie/Token 与业务正文，直接拉起系统分享或复制。',
+  },
+  {
+    accent: 2,
+    badge: '已上线',
+    title: '多源更新与实时测速',
+    desc: '更新源切换为 GitHub Release 主源，新增 Gitee 国内镜像自动同步（mirror-gitee.yml）与内置加速镜像站并发 Range 测速、自动推荐最快源，Cloudflare R2 备用兜底，坚持 SHA-256 + 签名双校验。',
+  },
+  {
+    accent: 10,
+    badge: '已上线',
+    title: '液态玻璃按钮全面统一',
+    desc: '全仓公共与业务主/次/危险/操作按钮统一为 LiquidButton（Tinted / Surface 真折射），关闭玻璃效果时自动回退，并补充界面规范约束。',
+  },
 ];
 
 const credits = [
@@ -82,6 +107,7 @@ const credits = [
                     ├─→ 实践教学（实验课表 / 抢讲座 / 创新学分）
                     ├─→ 第二课堂（五育综测 / 二课活动）
                     ├─→ 体测与体育（体测成绩 / 阳光跑 / 国标算分）
+                    ├─→ 财务与奖助（cwmh / cwcx 真实发放项目聚合 / 学费缴纳退费 / 卡号脱敏）
                     └─→ 校园邮箱（收件箱 / 未读同步 / 删除还原 / 附件）
 校园一卡通 ───────────→ 独立会话（余额 / 流水 / Keystore 加密静默续期）
 ele.buct.one ─────────→ 宿舍电费网关（全校电费 / 东区双表 / 显式授权学号防滥用）
@@ -90,10 +116,11 @@ notice.buct.one ──────→ 官方公告通道（只读 Markdown 图�
         │
    分域采集 → 版本化解析 → 原子落盘（失败不覆盖旧快照）→ 界面与小组件</pre>
       <ul class="privacy-points">
-        <li>业务请求全程直连校方服务器，无第三方商业埋点 SDK（仅含自托管 Umami 零 PII 匿名统计，支持在设置中随时关闭）。</li>
+        <li>业务请求全程直连校方服务器，无第三方商业埋点 SDK（仅含自托管 Umami 零 PII 匿名统计，含 app_version 版本分布事件与 /version/* 接口，支持在设置中随时关闭）。</li>
         <li>明文绝不落盘，内存 char[] 用后清零；各会话凭据 Vault 各自采用独立 Android Keystore（AES-256-GCM）别名加密保管，认证失败或退出登录立即擦除。</li>
         <li>全网强制校方证书链（BuctTlsTrustManager），CI 静态禁止 trustAllCerts 与放行任意 HostnameVerifier。</li>
         <li>备份规则显式排除全部 Vault 文件防止云备份带出；日志自动掩码学号、姓名与成绩数值。</li>
+        <li>「我的 → 数据与安全」可导出脱敏诊断报告并拉起系统分享：自动屏蔽学号、姓名、密码、Cookie/Token 与业务正文，仅保留环境、会话、模块同步摘要与最近脱敏事件时间线。</li>
       </ul>
     </div>
   </section>
@@ -138,8 +165,11 @@ notice.buct.one ──────→ 官方公告通道（只读 Markdown 图�
   <section class="wrap section">
     <div class="glass-content cap-card spotlight-card contact" data-spotlight data-reveal>
       <h3>联系与反馈</h3>
-      <p class="lead">欢迎通过 GitHub Issues 提交问题与建议，或加入 QQ 交流群（群号：<code>1053622526</code>）交流体验与蹲 iOS 版内测动态。</p>
-      <a class="btn btn-secondary" href="https://github.com/STAR-10086/buct-one/issues" target="_blank" rel="noopener">提交 Issue</a>
+      <p class="lead">欢迎通过 GitHub Issues 提交问题与建议，或在 <a href="https://gitee.com/STAR-10086/buct-one" target="_blank" rel="noopener">Gitee 镜像</a> 查看源码，也可加入 QQ 交流群（群号：<code>1053622526</code>）交流体验与蹲 iOS 版内测动态。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-secondary" href="https://github.com/STAR-10086/buct-one/issues" target="_blank" rel="noopener">提交 Issue</a>
+        <a class="btn btn-secondary" href="https://gitee.com/STAR-10086/buct-one" target="_blank" rel="noopener">Gitee 镜像</a>
+      </div>
     </div>
   </section>
 </Base>
